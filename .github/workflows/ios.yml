@@ -9,9 +9,9 @@ on:
 
 jobs:
   build-ios-ipa:
-    name: Build & Package VoiceFilter Unsigned IPA
+    name: Test, Build & Package VoiceFilter IPA
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -31,7 +31,37 @@ jobs:
           xcodegen generate
           xcodebuild -list -project VoiceFilter_iOS.xcodeproj
 
-      - name: Build for iOS Simulator
+      - name: Run Unit Tests on iOS Simulator
+        run: |
+          set -o pipefail
+          SIM_UDID=$(python3 - <<'PY'
+          import json, subprocess
+          out = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"])
+          data = json.loads(out)
+          for runtime, devices in sorted(data.get("devices", {}).items(), reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for dev in devices:
+                  if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
+                      print(dev["udid"])
+                      raise SystemExit(0)
+          raise SystemExit(1)
+          PY
+          )
+          echo "Using Simulator UDID: $SIM_UDID"
+          xcrun simctl boot "$SIM_UDID" || true
+          xcodebuild test \
+            -project VoiceFilter_iOS.xcodeproj \
+            -scheme VoiceFilter_iOS \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -configuration Debug \
+            -derivedDataPath build_sim \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Build for iOS Simulator (Generic)
         run: |
           set -o pipefail
           xcodebuild build \
@@ -75,10 +105,58 @@ jobs:
           zip -qry VoiceFilter_iOS-unsigned.ipa Payload
           ls -lh VoiceFilter_iOS-unsigned.ipa
 
+      - name: Optional Signed IPA Export (if Secrets configured)
+        if: ${{ secrets.APPLE_CERTIFICATE_BASE64 != '' && secrets.PROVISIONING_PROFILE_BASE64 != '' }}
+        env:
+          APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+          DEVELOPMENT_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -o pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+          security create-keychain -p "ci-temp-pass" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "ci-temp-pass" "$KEYCHAIN_PATH"
+          echo "$APPLE_CERTIFICATE_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > "$HOME/Library/MobileDevice/Provisioning Profiles/ci.mobileprovision"
+          xcodebuild archive \
+            -project VoiceFilter_iOS.xcodeproj \
+            -scheme VoiceFilter_iOS \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -archivePath build_archive/VoiceFilter_iOS_signed.xcarchive \
+            DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>ad-hoc</string>
+            <key>teamID</key><string>$DEVELOPMENT_TEAM</string>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build_archive/VoiceFilter_iOS_signed.xcarchive \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath build_signed_ipa
+
       - name: Upload VoiceFilter Unsigned IPA
         uses: actions/upload-artifact@v4
         with:
           name: VoiceFilter_iOS-unsigned-IPA
           path: VoiceFilter_iOS-unsigned.ipa
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload VoiceFilter Signed IPA (if generated)
+        if: ${{ secrets.APPLE_CERTIFICATE_BASE64 != '' && secrets.PROVISIONING_PROFILE_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceFilter_iOS-signed-IPA
+          path: build_signed_ipa/*.ipa
+          if-no-files-found: warn
           retention-days: 30

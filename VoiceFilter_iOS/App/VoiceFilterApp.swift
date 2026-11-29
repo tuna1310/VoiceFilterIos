@@ -1,25 +1,22 @@
-//
-//  VoiceFilterApp.swift
-//  VoiceFilter_iOS
-//
-//  Entry point của ứng dụng Voice Filter: Speak Challenge (iOS):
-//  - Quản lý toàn bộ vòng đời ứng dụng và điều hướng qua AppRootView
-//
-
 import SwiftUI
 
 @main
 struct VoiceFilterApp: App {
+    @StateObject private var settings = SettingsRepository.shared
+    @StateObject private var vocabRepo = VocabularyRepository.shared
+    @StateObject private var videoRepo = VideoRepository.shared
+    @StateObject private var bookmarkRepo = BookmarkRepository.shared
+    @StateObject private var purchaseRepo = PurchaseRepository.shared
+
     var body: some Scene {
         WindowGroup {
             AppRootView()
-                .preferredColorScheme(.dark)
+                .environmentObject(settings)
+                .environmentObject(vocabRepo)
+                .environmentObject(videoRepo)
+                .environmentObject(bookmarkRepo)
+                .environmentObject(purchaseRepo)
+                .preferredColorScheme(.light)
         }
     }
 }
-
-#if !SWIFT_PACKAGE
-extension Bundle {
-    public static var module: Bundle { Bundle.main }
-}
-#endif

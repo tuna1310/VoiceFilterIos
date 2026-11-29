@@ -1,157 +1,112 @@
-//
-//  PermissionRequestView.swift
-//  VoiceFilter_iOS
-//
-//  Màn hình xin quyền Camera, Microphone và Speech Recognition:
-//  - Thiết kế Glassmorphism hiện đại theo phong cách TikTok/Reels.
-//  - Hiển thị rõ trạng thái từng quyền và hướng dẫn mở Cài đặt nếu bị từ chối.
-//
-
 import SwiftUI
-import AVFoundation
-import Speech
 
 public struct PermissionRequestView: View {
-    @ObservedObject var permissionManager = PermissionManager.shared
-    public var onPermissionsGranted: () -> Void
+    @EnvironmentObject private var settings: SettingsRepository
+    @ObservedObject private var permissionManager = PermissionManager.shared
+    public let onPermissionsReady: () -> Void
 
-    public init(onPermissionsGranted: @escaping () -> Void) {
-        self.onPermissionsGranted = onPermissionsGranted
+    @State private var isRequesting = false
+
+    public init(onPermissionsReady: @escaping () -> Void) {
+        self.onPermissionsReady = onPermissionsReady
     }
 
     public var body: some View {
-        ZStack {
-            // Nền Gradient tối sang trọng
-            LinearGradient(
-                colors: [Color(hex: "0D1117"), Color(hex: "161B22"), Color(hex: "090D16")],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+        let lang = settings.language
 
-            VStack(spacing: 28) {
+        ZStack {
+            AppTheme.backgroundLight.ignoresSafeArea()
+
+            VStack(spacing: 22) {
                 Spacer()
 
-                // Header & Icon
-                VStack(spacing: 12) {
-                    ZStack {
-                        Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [Color.blue.opacity(0.3), Color.cyan.opacity(0.1)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .frame(width: 96, height: 96)
-
-                        Image(systemName: "mic.badge.waveform")
-                            .font(.system(size: 44, weight: .semibold))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [Color.cyan, Color.blue],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                    }
-
-                    Text("Voice Filter: Speak Challenge")
-                        .font(.system(size: 26, weight: .heavy, design: .rounded))
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.center)
-
-                    Text("To start the fun camera-filter pronunciation challenge, the app needs a few permissions:")
-                        .font(.system(size: 15, weight: .regular))
-                        .foregroundColor(.gray)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
+                ZStack {
+                    Circle()
+                        .fill(AppTheme.primaryBlue.opacity(0.12))
+                        .frame(width: 96, height: 96)
+                    Image(systemName: "mic.and.signal.meter.fill")
+                        .font(.system(size: 42, weight: .bold))
+                        .foregroundColor(AppTheme.primaryBlue)
                 }
 
-                // Danh sách các quyền
-                VStack(spacing: 14) {
-                    permissionRow(
-                        icon: "camera.fill",
-                        title: "Front Camera",
-                        desc: "Shows your face with the 3D runway effect and records video.",
-                        isAuthorized: permissionManager.isCameraAuthorized,
-                        isDenied: permissionManager.cameraStatus == .denied
-                    )
+                VStack(spacing: 8) {
+                    Text(L10n.t("Permissions Required", vi: "Cấp Quyền Truy Cập", lang: lang))
+                        .font(.system(size: 26, weight: .black, design: .rounded))
+                        .foregroundColor(AppTheme.textPrimary)
 
-                    permissionRow(
+                    Text(L10n.t("To get started, Voice Filter needs Microphone & Speech access. Front Camera is optional for AR selfie videos.", vi: "Để bắt đầu, Voice Filter cần quyền Micro & Nhận diện giọng nói. Camera trước là tùy chọn để quay video AR.", lang: lang))
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(AppTheme.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 28)
+                }
+
+                VStack(spacing: 12) {
+                    PermissionRowCard(
                         icon: "mic.fill",
-                        title: "Microphone",
-                        desc: "Records your English speech and saves it into the video.",
-                        isAuthorized: permissionManager.isMicrophoneAuthorized,
-                        isDenied: permissionManager.microphoneStatus == .denied
+                        title: L10n.t("Microphone (Required)", vi: "Microphone (Bắt buộc)", lang: lang),
+                        subtitle: L10n.t("Listen and evaluate your English pronunciation in real time.", vi: "Thu giọng nói và đánh giá phát âm theo thời gian thực.", lang: lang),
+                        granted: permissionManager.isMicrophoneAuthorized,
+                        accent: .orange
                     )
 
-                    permissionRow(
-                        icon: "waveform.badge.magnifyingglass",
-                        title: "Speech Recognition",
-                        desc: "Scores and recognizes words on-device without sending data out.",
-                        isAuthorized: permissionManager.isSpeechAuthorized,
-                        isDenied: permissionManager.speechStatus == .denied
+                    PermissionRowCard(
+                        icon: "waveform",
+                        title: L10n.t("Speech Recognition (Required)", vi: "Nhận diện giọng nói (Bắt buộc)", lang: lang),
+                        subtitle: L10n.t("On-device speech engine for zero-latency challenges.", vi: "Nhận diện ngay trên máy với độ trễ gần bằng 0.", lang: lang),
+                        granted: permissionManager.isSpeechAuthorized,
+                        accent: AppTheme.successGreen
+                    )
+
+                    PermissionRowCard(
+                        icon: "camera.fill",
+                        title: L10n.t("Front Camera (Optional)", vi: "Camera trước (Tùy chọn)", lang: lang),
+                        subtitle: L10n.t("Record 9:16 selfie videos with 3D AR filters.", vi: "Quay video khuôn mặt 9:16 cùng hiệu ứng AR 3D.", lang: lang),
+                        granted: permissionManager.isCameraAuthorized,
+                        accent: AppTheme.primaryBlue
                     )
                 }
                 .padding(.horizontal, 20)
 
                 Spacer()
 
-                // Action Buttons
                 VStack(spacing: 12) {
-                    if permissionManager.isAnyCorePermissionDenied {
-                        Button(action: {
-                            permissionManager.openAppSettings()
-                        }) {
-                            HStack {
-                                Image(systemName: "gearshape.fill")
-                                Text("Open System Settings")
-                                    .fontWeight(.bold)
+                    Button(action: handleGrantTap) {
+                        HStack(spacing: 8) {
+                            if isRequesting {
+                                ProgressView().tint(.white)
                             }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(Color.orange)
-                            .foregroundColor(.white)
-                            .cornerRadius(16)
-                            .shadow(color: .orange.opacity(0.3), radius: 10, y: 5)
-                        }
-
-                        Text("One or more permissions were previously denied. Please enable them in Settings to continue.")
-                            .font(.caption)
-                            .foregroundColor(.orange.opacity(0.8))
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 20)
-                    } else {
-                        Button(action: {
-                            permissionManager.requestAllCorePermissions { granted in
-                                if granted {
-                                    onPermissionsGranted()
-                                }
-                            }
-                        }) {
-                            HStack {
-                                Text("Grant Access & Start")
-                                    .fontWeight(.bold)
-                                Image(systemName: "arrow.right")
-                            }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(
-                                LinearGradient(
-                                    colors: [Color.blue, Color.cyan],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
+                            Text(
+                                permissionManager.hasMinimumPlayablePermissions
+                                    ? L10n.t("Continue", vi: "Tiếp Tục", lang: lang)
+                                    : L10n.t("Grant & Continue", vi: "Cấp Quyền & Tiếp Tục", lang: lang)
                             )
-                            .foregroundColor(.white)
-                            .cornerRadius(16)
-                            .shadow(color: .blue.opacity(0.4), radius: 12, y: 6)
                         }
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 54)
+                        .background(AppTheme.primaryBlue)
+                        .cornerRadius(27)
+                    }
+                    .disabled(isRequesting)
+
+                    if permissionManager.microphoneStatus == .denied || permissionManager.speechStatus == .denied {
+                        Button(action: { permissionManager.openAppSettings() }) {
+                            Text(L10n.t("Open iOS Settings", vi: "Mở Cài Đặt iOS", lang: lang))
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(AppTheme.primaryBlue)
+                        }
+                    }
+
+                    Button(action: onPermissionsReady) {
+                        Text(L10n.t("Continue without Camera", vi: "Chơi không cần Camera", lang: lang))
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundColor(AppTheme.textSecondary)
                     }
                 }
                 .padding(.horizontal, 24)
-                .padding(.bottom, 24)
+                .padding(.bottom, 28)
             }
         }
         .onAppear {
@@ -159,84 +114,56 @@ public struct PermissionRequestView: View {
         }
     }
 
-    private func permissionRow(icon: String, title: String, desc: String, isAuthorized: Bool, isDenied: Bool) -> some View {
-        HStack(spacing: 16) {
+    private func handleGrantTap() {
+        if permissionManager.hasCorePermissions {
+            onPermissionsReady()
+            return
+        }
+        isRequesting = true
+        permissionManager.requestAllCorePermissions { _ in
+            isRequesting = false
+            if permissionManager.hasMinimumPlayablePermissions {
+                onPermissionsReady()
+            }
+        }
+    }
+}
+
+private struct PermissionRowCard: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    let granted: Bool
+    let accent: Color
+
+    var body: some View {
+        HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.system(size: 22))
-                .foregroundColor(isAuthorized ? .green : (isDenied ? .red : .blue))
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(accent)
                 .frame(width: 44, height: 44)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(isAuthorized ? Color.green.opacity(0.15) : (isDenied ? Color.red.opacity(0.15) : Color.blue.opacity(0.15)))
-                )
+                .background(accent.opacity(0.12))
+                .cornerRadius(12)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.white)
-
-                Text(desc)
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundColor(AppTheme.textPrimary)
+                Text(subtitle)
                     .font(.system(size: 12))
-                    .foregroundColor(.gray)
-                    .lineLimit(2)
+                    .foregroundColor(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer()
 
-            if isAuthorized {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.green)
-                    .font(.system(size: 20))
-            } else if isDenied {
-                Image(systemName: "exclamationmark.circle.fill")
-                    .foregroundColor(.red)
-                    .font(.system(size: 20))
-            } else {
-                Text("Required")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(.blue)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.blue.opacity(0.15))
-                    .cornerRadius(8)
-            }
+            Image(systemName: granted ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 20))
+                .foregroundColor(granted ? AppTheme.successGreen : Color(hex: 0xCBD5E1))
         }
         .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.white.opacity(0.06))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.white.opacity(0.1), lineWidth: 1)
-                )
-        )
-    }
-}
-
-// Color Hex Extension
-extension Color {
-    init(hex: String) {
-        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
-        let a, r, g, b: UInt64
-        switch hex.count {
-        case 3: // RGB (12-bit)
-            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
-        case 6: // RGB (24-bit)
-            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        case 8: // ARGB (32-bit)
-            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
-        default:
-            (a, r, g, b) = (1, 1, 1, 0)
-        }
-
-        self.init(
-            .sRGB,
-            red: Double(r) / 255,
-            green: Double(g) / 255,
-            blue:  Double(b) / 255,
-            opacity: Double(a) / 255
-        )
+        .background(AppTheme.surfaceWhite)
+        .cornerRadius(16)
+        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
     }
 }

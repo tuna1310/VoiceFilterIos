@@ -1,18 +1,19 @@
-/* 
-  Localizable.strings (English)
-  VoiceFilter_iOS
-*/
-
-"app_title" = "Voice Filter: Speak Challenge";
+"app_name" = "Voice Filter: Speak Challenge";
+"app_short_name" = "Voice Filter";
+"get_premium" = "Get Premium";
+"unlock_all_features" = "Unlock\nall features";
+"add_new_video" = "Add New Video";
+"subjects" = "Subjects";
+"profile" = "Profile";
+"my_videos" = "My Videos";
+"bookmarks" = "Bookmarks";
+"try_this_subject" = "Try This Subject";
+"select_mode_difficulty" = "Select Mode & Difficulty";
 "start_challenge" = "Start Challenge";
-"play_again" = "Play Again";
-"go_home" = "Go Home";
-"score" = "Score";
-"accuracy" = "Accuracy";
-"combo" = "Combo";
-"lives" = "Lives";
-"save_to_photos" = "Save to Photos";
-"share" = "Share";
-"saved_success" = "Video successfully saved to Photos!";
-"on_device" = "⚡ On-Device";
-"cloud_speech" = "🌐 Apple Cloud";
+"tap_record_to_start" = "Tap record to start";
+"ready" = "READY!";
+"challenge_complete" = "Challenge Complete!";
+"retry" = "Retry";
+"save_video" = "Save Video";
+"saved" = "Saved";
+"settings" = "Settings";
