@@ -1,113 +1,147 @@
-//
-//  AppRootView.swift
-//  VoiceFilter_iOS
-//
-//  Điều phối luồng màn hình chính của ứng dụng:
-//  Splash -> Onboarding -> Cấp quyền -> Trang chủ (Home) <-> Chủ đề (Subjects) <-> Thử Thách AR (Challenge) <-> Cài đặt
-//
-
 import SwiftUI
 
 public enum AppRoute: Equatable {
     case splash
     case onboarding
     case permissions
-    case home
+    case main
     case subjects
-    case subjectDetail(subject: Subject)
+    case subjectDetail(subject: Subject, initialLevel: DifficultyLevel)
     case challenge(subject: Subject, difficulty: DifficultyLevel, gameMode: GameModeType, words: [WordItem])
     case settings
 }
 
 public struct AppRootView: View {
-    @State private var currentRoute: AppRoute = .splash
+    @EnvironmentObject private var vocabRepo: VocabularyRepository
     @StateObject private var permissionManager = PermissionManager.shared
     @AppStorage("has_completed_onboarding") private var hasCompletedOnboarding = false
+
+    @State private var currentRoute: AppRoute = .splash
+    @State private var selectedTab: BottomNavTab = .home
+    @State private var showPremiumModal = false
+    @State private var showCameraModeDialog = false
 
     public init() {}
 
     public var body: some View {
-        Group {
+        ZStack {
             switch currentRoute {
             case .splash:
                 SplashView {
                     if !hasCompletedOnboarding {
                         currentRoute = .onboarding
-                    } else if !permissionManager.hasCorePermissions {
+                    } else if !permissionManager.hasMinimumPlayablePermissions {
                         currentRoute = .permissions
                     } else {
-                        currentRoute = .home
+                        currentRoute = .main
                     }
                 }
 
             case .onboarding:
                 OnboardingView {
                     hasCompletedOnboarding = true
-                    if !permissionManager.hasCorePermissions {
+                    if !permissionManager.hasMinimumPlayablePermissions {
                         currentRoute = .permissions
                     } else {
-                        currentRoute = .home
+                        currentRoute = .main
                     }
                 }
 
             case .permissions:
                 PermissionRequestView {
-                    currentRoute = .home
+                    currentRoute = .main
                 }
 
-            case .home:
-                HomeView(
-                    onSelectChallenge: { subject, difficulty, mode in
-                        let words = VocabularyRepository.shared.getWords(for: subject, difficulty: difficulty, gameMode: mode)
-                        currentRoute = .challenge(subject: subject, difficulty: difficulty, gameMode: mode, words: words)
-                    },
-                    onSelectSubject: { subj in
-                        currentRoute = .subjectDetail(subject: subj)
-                    },
-                    onOpenSettings: {
-                        currentRoute = .settings
+            case .main:
+                ZStack {
+                    if selectedTab == .home {
+                        HomeView(
+                            onStartChallenge: { subj, level, mode, wordId in
+                                startChallenge(subject: subj, difficulty: level, gameMode: mode, startingWordId: wordId)
+                            },
+                            onOpenSubjects: { currentRoute = .subjects },
+                            onOpenSettings: { currentRoute = .settings },
+                            onOpenPremium: { showPremiumModal = true },
+                            onSwitchToProfile: { selectedTab = .profile }
+                        )
+                    } else {
+                        ProfileView(
+                            onSwitchToHome: { selectedTab = .home },
+                            onOpenCamera: { showCameraModeDialog = true },
+                            onOpenSubject: { subj in
+                                currentRoute = .subjectDetail(subject: subj, initialLevel: .basic)
+                            }
+                        )
                     }
-                )
+
+                    if showCameraModeDialog {
+                        DifficultySelectionDialog(
+                            onDismiss: { showCameraModeDialog = false },
+                            onStart: { level, mode in
+                                showCameraModeDialog = false
+                                startChallenge(subject: .colors, difficulty: level, gameMode: mode, startingWordId: nil)
+                            }
+                        )
+                    }
+                }
 
             case .subjects:
                 SubjectsView(
-                    onSelectSubject: { subj in
-                        currentRoute = .subjectDetail(subject: subj)
+                    onSelectSubject: { subj, level in
+                        currentRoute = .subjectDetail(subject: subj, initialLevel: level)
                     },
-                    onBack: {
-                        currentRoute = .home
-                    }
+                    onBack: { currentRoute = .main }
                 )
 
-            case .subjectDetail(let subject):
+            case .subjectDetail(let subject, let initialLevel):
                 SubjectDetailView(
                     subject: subject,
+                    initialDifficulty: initialLevel,
                     onStartChallenge: { subj, diff, mode in
-                        let words = VocabularyRepository.shared.getWords(for: subj, difficulty: diff, gameMode: mode)
-                        currentRoute = .challenge(subject: subj, difficulty: diff, gameMode: mode, words: words)
+                        startChallenge(subject: subj, difficulty: diff, gameMode: mode, startingWordId: nil)
                     },
-                    onBack: {
-                        currentRoute = .home
-                    }
+                    onBack: { currentRoute = .main }
                 )
 
             case .challenge(let subject, let difficulty, let gameMode, let words):
-                CameraRecordView(
+                ChallengeView(
                     subject: subject,
                     difficulty: difficulty,
                     gameMode: gameMode,
                     words: words,
-                    onFinish: { _ in
-                        currentRoute = .home
+                    onBack: { currentRoute = .main },
+                    onGoHome: {
+                        selectedTab = .home
+                        currentRoute = .main
                     }
                 )
 
             case .settings:
                 SettingsView {
-                    currentRoute = .home
+                    currentRoute = .main
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
+        .sheet(isPresented: $showPremiumModal) {
+            PremiumView {
+                showPremiumModal = false
+            }
+        }
+    }
+
+    private func startChallenge(
+        subject: Subject,
+        difficulty: DifficultyLevel,
+        gameMode: GameModeType,
+        startingWordId: String?
+    ) {
+        let words = vocabRepo.getWordsOrdered(
+            for: subject,
+            difficulty: difficulty,
+            gameMode: gameMode,
+            startingAt: startingWordId
+        )
+        currentRoute = .challenge(subject: subject, difficulty: difficulty, gameMode: gameMode, words: words)
     }
 }

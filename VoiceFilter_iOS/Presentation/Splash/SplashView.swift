@@ -1,16 +1,8 @@
-//
-//  SplashView.swift
-//  VoiceFilter_iOS
-//
-//  Màn hình Splash khởi động ứng dụng với hiệu ứng mượt mà
-//
-
 import SwiftUI
 
 public struct SplashView: View {
     public let onComplete: () -> Void
-
-    @State private var scale: CGFloat = 0.8
+    @State private var scale: CGFloat = 0.85
     @State private var opacity: Double = 0.0
 
     public init(onComplete: @escaping () -> Void) {
@@ -19,45 +11,45 @@ public struct SplashView: View {
 
     public var body: some View {
         ZStack {
-            Color(red: 0.07, green: 0.07, blue: 0.09).ignoresSafeArea()
+            AppTheme.backgroundLight.ignoresSafeArea()
 
-            VStack(spacing: 20) {
+            VStack(spacing: 18) {
                 ZStack {
-                    Circle()
-                        .fill(Color(red: 0.65, green: 0.93, blue: 0.15).opacity(0.2))
-                        .frame(width: 140, height: 140)
-                        .blur(radius: 20)
+                    RoundedRectangle(cornerRadius: 28)
+                        .fill(
+                            LinearGradient(
+                                colors: [AppTheme.primaryBlue, AppTheme.heroGradientEnd],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 108, height: 108)
+                        .shadow(color: AppTheme.primaryBlue.opacity(0.32), radius: 18, x: 0, y: 10)
 
-                    Text("🦊")
-                        .font(.system(size: 72))
+                    Image(systemName: "waveform.and.mic")
+                        .font(.system(size: 46, weight: .bold))
+                        .foregroundColor(.white)
                 }
-                .scaleEffect(scale)
 
                 VStack(spacing: 6) {
-                    Text("Speak Right")
+                    Text("Voice Filter")
                         .font(.system(size: 32, weight: .black, design: .rounded))
-                        .foregroundColor(.white)
+                        .foregroundColor(AppTheme.primaryBlue)
 
-                    Text("Pronunciation Challenge")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundColor(Color(red: 0.65, green: 0.93, blue: 0.15))
-
-                    Text("Voice Filter: Speak Challenge")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(.gray)
+                    Text("Speak Challenge")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(AppTheme.textSecondary)
                 }
-                .opacity(opacity)
             }
+            .scaleEffect(scale)
+            .opacity(opacity)
         }
         .onAppear {
-            withAnimation(.easeOut(duration: 0.8)) {
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.72)) {
                 scale = 1.0
                 opacity = 1.0
             }
-            // Tải dữ liệu từ vựng trước khi chuyển màn hình
-            VocabularyRepository.shared.loadWords()
-
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 onComplete()
             }
         }

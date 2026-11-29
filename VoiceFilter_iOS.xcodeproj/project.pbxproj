@@ -7,51 +7,167 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000012C10000100000001 /* VoiceFilterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012C10000100000001 /* VoiceFilterApp.swift */; };
-		A10000022C10000100000001 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022C10000100000001 /* AppConfiguration.swift */; };
-		A10000032C10000100000001 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000032C10000100000001 /* AudioSessionManager.swift */; };
-		A10000042C10000100000001 /* SpeechRecognizerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000042C10000100000001 /* SpeechRecognizerProtocol.swift */; };
-		A10000052C10000100000001 /* AppleSpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000052C10000100000001 /* AppleSpeechRecognizer.swift */; };
-		A10000062C10000100000001 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000062C10000100000001 /* CameraManager.swift */; };
-		A10000072C10000100000001 /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000072C10000100000001 /* VideoRecorder.swift */; };
-		A10000082C10000100000001 /* PhotoLibraryExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000082C10000100000001 /* PhotoLibraryExporter.swift */; };
-		A10000092C10000100000001 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000092C10000100000001 /* PermissionManager.swift */; };
-		A100000A2C10000100000001 /* DifficultyLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A2C10000100000001 /* DifficultyLevel.swift */; };
-		A100000B2C10000100000001 /* WordItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B2C10000100000001 /* WordItem.swift */; };
-		A100000C2C10000100000001 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C2C10000100000001 /* CameraPreviewView.swift */; };
-		A100000D2C10000100000001 /* CountdownBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D2C10000100000001 /* CountdownBannerView.swift */; };
-		A100000E2C10000100000001 /* PermissionRequestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E2C10000100000001 /* PermissionRequestView.swift */; };
-		A100000F2C10000100000001 /* CameraRecordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000F2C10000100000001 /* CameraRecordViewModel.swift */; };
-		A10000102C10000100000001 /* CameraRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000102C10000100000001 /* CameraRecordView.swift */; };
-		A10000202C10000100000001 /* VideoCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000202C10000100000001 /* VideoCompositor.swift */; };
-		A10000212C10000100000001 /* SocialShareManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000212C10000100000001 /* SocialShareManager.swift */; };
+		A10000032C10000100000001 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022C10000100000001 /* AppConfiguration.swift */; };
+		A10000052C10000100000001 /* VoiceFilterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000042C10000100000001 /* VoiceFilterApp.swift */; };
+		A10000072C10000100000001 /* LocalVideoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000062C10000100000001 /* LocalVideoStore.swift */; };
+		A10000092C10000100000001 /* SupabaseRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000082C10000100000001 /* SupabaseRemoteDataSource.swift */; };
+		A100000B2C10000100000001 /* BookmarkRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A2C10000100000001 /* BookmarkRepository.swift */; };
+		A100000D2C10000100000001 /* PurchaseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C2C10000100000001 /* PurchaseRepository.swift */; };
+		A100000F2C10000100000001 /* SettingsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E2C10000100000001 /* SettingsRepository.swift */; };
+		A10000112C10000100000001 /* VideoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000102C10000100000001 /* VideoRepository.swift */; };
+		A10000132C10000100000001 /* VocabularyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000122C10000100000001 /* VocabularyRepository.swift */; };
+		A10000152C10000100000001 /* CategoryRushEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000142C10000100000001 /* CategoryRushEvaluator.swift */; };
+		A10000172C10000100000001 /* GameStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000162C10000100000001 /* GameStateMachine.swift */; };
+		A10000192C10000100000001 /* TongueTwisterEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000182C10000100000001 /* TongueTwisterEvaluator.swift */; };
+		A100001B2C10000100000001 /* PhoneticAlgorithms.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001A2C10000100000001 /* PhoneticAlgorithms.swift */; };
+		A100001D2C10000100000001 /* PronunciationMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001C2C10000100000001 /* PronunciationMatcher.swift */; };
+		A100001F2C10000100000001 /* DifficultyLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001E2C10000100000001 /* DifficultyLevel.swift */; };
+		A10000212C10000100000001 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000202C10000100000001 /* GameModels.swift */; };
+		A10000232C10000100000001 /* GameModeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000222C10000100000001 /* GameModeType.swift */; };
+		A10000252C10000100000001 /* RecordedVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000242C10000100000001 /* RecordedVideo.swift */; };
+		A10000272C10000100000001 /* Subject.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000262C10000100000001 /* Subject.swift */; };
+		A10000292C10000100000001 /* WordItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000282C10000100000001 /* WordItem.swift */; };
+		A100002B2C10000100000001 /* RepositoryProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002A2C10000100000001 /* RepositoryProtocols.swift */; };
+		A100002D2C10000100000001 /* CategoryRushCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002C2C10000100000001 /* CategoryRushCard.swift */; };
+		A100002F2C10000100000001 /* ChallengeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002E2C10000100000001 /* ChallengeView.swift */; };
+		A10000312C10000100000001 /* ChallengeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000302C10000100000001 /* ChallengeViewModel.swift */; };
+		A10000332C10000100000001 /* TongueTwisterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000322C10000100000001 /* TongueTwisterCard.swift */; };
+		A10000352C10000100000001 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000342C10000100000001 /* CameraPreviewView.swift */; };
+		A10000372C10000100000001 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000362C10000100000001 /* ConfettiView.swift */; };
+		A10000392C10000100000001 /* CountdownBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000382C10000100000001 /* CountdownBannerView.swift */; };
+		A100003B2C10000100000001 /* DifficultySelectionDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003A2C10000100000001 /* DifficultySelectionDialog.swift */; };
+		A100003D2C10000100000001 /* FloatingBottomNavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003C2C10000100000001 /* FloatingBottomNavBar.swift */; };
+		A100003F2C10000100000001 /* IsometricFilterCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003E2C10000100000001 /* IsometricFilterCanvas.swift */; };
+		A10000412C10000100000001 /* IsometricGatePreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000402C10000100000001 /* IsometricGatePreviewCard.swift */; };
+		A10000432C10000100000001 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000422C10000100000001 /* HomeView.swift */; };
+		A10000452C10000100000001 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000442C10000100000001 /* HomeViewModel.swift */; };
+		A10000472C10000100000001 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000462C10000100000001 /* AppRootView.swift */; };
+		A10000492C10000100000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000482C10000100000001 /* OnboardingView.swift */; };
+		A100004B2C10000100000001 /* PermissionRequestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004A2C10000100000001 /* PermissionRequestView.swift */; };
+		A100004D2C10000100000001 /* PremiumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004C2C10000100000001 /* PremiumView.swift */; };
+		A100004F2C10000100000001 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004E2C10000100000001 /* ProfileView.swift */; };
+		A10000512C10000100000001 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000502C10000100000001 /* ResultView.swift */; };
+		A10000532C10000100000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000522C10000100000001 /* SettingsView.swift */; };
+		A10000552C10000100000001 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000542C10000100000001 /* SplashView.swift */; };
+		A10000572C10000100000001 /* SubjectDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000562C10000100000001 /* SubjectDetailView.swift */; };
+		A10000592C10000100000001 /* SubjectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000582C10000100000001 /* SubjectsView.swift */; };
+		A100005B2C10000100000001 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100005A2C10000100000001 /* AppTheme.swift */; };
+		A100005D2C10000100000001 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100005C2C10000100000001 /* L10n.swift */; };
+		A100005F2C10000100000001 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100005E2C10000100000001 /* AudioSessionManager.swift */; };
+		A10000612C10000100000001 /* SoundEffectManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000602C10000100000001 /* SoundEffectManager.swift */; };
+		A10000632C10000100000001 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000622C10000100000001 /* PermissionManager.swift */; };
+		A10000652C10000100000001 /* SocialShareManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000642C10000100000001 /* SocialShareManager.swift */; };
+		A10000672C10000100000001 /* AppleSpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000662C10000100000001 /* AppleSpeechRecognizer.swift */; };
+		A10000692C10000100000001 /* SpeechRecognizerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000682C10000100000001 /* SpeechRecognizerProtocol.swift */; };
+		A100006B2C10000100000001 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100006A2C10000100000001 /* CameraManager.swift */; };
+		A100006D2C10000100000001 /* IsometricSceneRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100006C2C10000100000001 /* IsometricSceneRenderer.swift */; };
+		A100006F2C10000100000001 /* PhotoLibraryExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100006E2C10000100000001 /* PhotoLibraryExporter.swift */; };
+		A10000712C10000100000001 /* VideoCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000702C10000100000001 /* VideoCompositor.swift */; };
+		A10000732C10000100000001 /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000722C10000100000001 /* VideoRecorder.swift */; };
+		A20000752C10000100000001 /* EvaluatorsAndDifficultyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000742C10000100000001 /* EvaluatorsAndDifficultyTests.swift */; };
+		A20000772C10000100000001 /* GameStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000762C10000100000001 /* GameStateMachineTests.swift */; };
+		A20000792C10000100000001 /* IsometricRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000782C10000100000001 /* IsometricRendererTests.swift */; };
+		A200007B2C10000100000001 /* PronunciationMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200007A2C10000100000001 /* PronunciationMatcherTests.swift */; };
+		A200007D2C10000100000001 /* VocabularyAndStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200007C2C10000100000001 /* VocabularyAndStorageTests.swift */; };
+		A30000802C10000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B300007F2C10000100000001 /* PrivacyInfo.xcprivacy */; };
+		A30000822C10000100000001 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B30000812C10000100000001 /* LaunchScreen.storyboard */; };
+		A30000842C10000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B30000832C10000100000001 /* Assets.xcassets */; };
+		A30000862C10000100000001 /* Audio in Resources */ = {isa = PBXBuildFile; fileRef = B30000852C10000100000001 /* Audio */; };
+		A30000882C10000100000001 /* SeedData in Resources */ = {isa = PBXBuildFile; fileRef = B30000872C10000100000001 /* SeedData */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C90000012C10000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 010000012C10000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000012C10000100000001;
+			remoteInfo = VoiceFilter_iOS;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		B10000002C10000100000001 /* VoiceFilter_iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceFilter_iOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B10000012C10000100000001 /* VoiceFilterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceFilterApp.swift; sourceTree = "<group>"; };
-		B10000022C10000100000001 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
-		B10000032C10000100000001 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
-		B10000042C10000100000001 /* SpeechRecognizerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerProtocol.swift; sourceTree = "<group>"; };
-		B10000052C10000100000001 /* AppleSpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechRecognizer.swift; sourceTree = "<group>"; };
-		B10000062C10000100000001 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
-		B10000072C10000100000001 /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorder.swift; sourceTree = "<group>"; };
-		B10000082C10000100000001 /* PhotoLibraryExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryExporter.swift; sourceTree = "<group>"; };
-		B10000092C10000100000001 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
-		B100000A2C10000100000001 /* DifficultyLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DifficultyLevel.swift; sourceTree = "<group>"; };
-		B100000B2C10000100000001 /* WordItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordItem.swift; sourceTree = "<group>"; };
-		B100000C2C10000100000001 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
-		B100000D2C10000100000001 /* CountdownBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownBannerView.swift; sourceTree = "<group>"; };
-		B100000E2C10000100000001 /* PermissionRequestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionRequestView.swift; sourceTree = "<group>"; };
-		B100000F2C10000100000001 /* CameraRecordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRecordViewModel.swift; sourceTree = "<group>"; };
-		B10000102C10000100000001 /* CameraRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRecordView.swift; sourceTree = "<group>"; };
-		B10000202C10000100000001 /* VideoCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCompositor.swift; sourceTree = "<group>"; };
-		B10000212C10000100000001 /* SocialShareManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialShareManager.swift; sourceTree = "<group>"; };
-		B10000112C10000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000002C10000100000001 /* VoiceFilter_iOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceFilter_iOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000022C10000100000001 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppConfiguration.swift; path = VoiceFilter_iOS/App/AppConfiguration.swift; sourceTree = SOURCE_ROOT; };
+		B10000042C10000100000001 /* VoiceFilterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VoiceFilterApp.swift; path = VoiceFilter_iOS/App/VoiceFilterApp.swift; sourceTree = SOURCE_ROOT; };
+		B10000062C10000100000001 /* LocalVideoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocalVideoStore.swift; path = VoiceFilter_iOS/Data/Local/LocalVideoStore.swift; sourceTree = SOURCE_ROOT; };
+		B10000082C10000100000001 /* SupabaseRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SupabaseRemoteDataSource.swift; path = VoiceFilter_iOS/Data/Remote/SupabaseRemoteDataSource.swift; sourceTree = SOURCE_ROOT; };
+		B100000A2C10000100000001 /* BookmarkRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookmarkRepository.swift; path = VoiceFilter_iOS/Data/Repositories/BookmarkRepository.swift; sourceTree = SOURCE_ROOT; };
+		B100000C2C10000100000001 /* PurchaseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PurchaseRepository.swift; path = VoiceFilter_iOS/Data/Repositories/PurchaseRepository.swift; sourceTree = SOURCE_ROOT; };
+		B100000E2C10000100000001 /* SettingsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsRepository.swift; path = VoiceFilter_iOS/Data/Repositories/SettingsRepository.swift; sourceTree = SOURCE_ROOT; };
+		B10000102C10000100000001 /* VideoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoRepository.swift; path = VoiceFilter_iOS/Data/Repositories/VideoRepository.swift; sourceTree = SOURCE_ROOT; };
+		B10000122C10000100000001 /* VocabularyRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VocabularyRepository.swift; path = VoiceFilter_iOS/Data/Repositories/VocabularyRepository.swift; sourceTree = SOURCE_ROOT; };
+		B10000142C10000100000001 /* CategoryRushEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CategoryRushEvaluator.swift; path = VoiceFilter_iOS/Domain/Game/CategoryRushEvaluator.swift; sourceTree = SOURCE_ROOT; };
+		B10000162C10000100000001 /* GameStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GameStateMachine.swift; path = VoiceFilter_iOS/Domain/Game/GameStateMachine.swift; sourceTree = SOURCE_ROOT; };
+		B10000182C10000100000001 /* TongueTwisterEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TongueTwisterEvaluator.swift; path = VoiceFilter_iOS/Domain/Game/TongueTwisterEvaluator.swift; sourceTree = SOURCE_ROOT; };
+		B100001A2C10000100000001 /* PhoneticAlgorithms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PhoneticAlgorithms.swift; path = VoiceFilter_iOS/Domain/Matcher/PhoneticAlgorithms.swift; sourceTree = SOURCE_ROOT; };
+		B100001C2C10000100000001 /* PronunciationMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PronunciationMatcher.swift; path = VoiceFilter_iOS/Domain/Matcher/PronunciationMatcher.swift; sourceTree = SOURCE_ROOT; };
+		B100001E2C10000100000001 /* DifficultyLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DifficultyLevel.swift; path = VoiceFilter_iOS/Domain/Models/DifficultyLevel.swift; sourceTree = SOURCE_ROOT; };
+		B10000202C10000100000001 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GameModels.swift; path = VoiceFilter_iOS/Domain/Models/GameModels.swift; sourceTree = SOURCE_ROOT; };
+		B10000222C10000100000001 /* GameModeType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GameModeType.swift; path = VoiceFilter_iOS/Domain/Models/GameModeType.swift; sourceTree = SOURCE_ROOT; };
+		B10000242C10000100000001 /* RecordedVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecordedVideo.swift; path = VoiceFilter_iOS/Domain/Models/RecordedVideo.swift; sourceTree = SOURCE_ROOT; };
+		B10000262C10000100000001 /* Subject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Subject.swift; path = VoiceFilter_iOS/Domain/Models/Subject.swift; sourceTree = SOURCE_ROOT; };
+		B10000282C10000100000001 /* WordItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WordItem.swift; path = VoiceFilter_iOS/Domain/Models/WordItem.swift; sourceTree = SOURCE_ROOT; };
+		B100002A2C10000100000001 /* RepositoryProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RepositoryProtocols.swift; path = VoiceFilter_iOS/Domain/Repositories/RepositoryProtocols.swift; sourceTree = SOURCE_ROOT; };
+		B100002C2C10000100000001 /* CategoryRushCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CategoryRushCard.swift; path = VoiceFilter_iOS/Presentation/Challenge/CategoryRushCard.swift; sourceTree = SOURCE_ROOT; };
+		B100002E2C10000100000001 /* ChallengeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChallengeView.swift; path = VoiceFilter_iOS/Presentation/Challenge/ChallengeView.swift; sourceTree = SOURCE_ROOT; };
+		B10000302C10000100000001 /* ChallengeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChallengeViewModel.swift; path = VoiceFilter_iOS/Presentation/Challenge/ChallengeViewModel.swift; sourceTree = SOURCE_ROOT; };
+		B10000322C10000100000001 /* TongueTwisterCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TongueTwisterCard.swift; path = VoiceFilter_iOS/Presentation/Challenge/TongueTwisterCard.swift; sourceTree = SOURCE_ROOT; };
+		B10000342C10000100000001 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CameraPreviewView.swift; path = VoiceFilter_iOS/Presentation/Components/CameraPreviewView.swift; sourceTree = SOURCE_ROOT; };
+		B10000362C10000100000001 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ConfettiView.swift; path = VoiceFilter_iOS/Presentation/Components/ConfettiView.swift; sourceTree = SOURCE_ROOT; };
+		B10000382C10000100000001 /* CountdownBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CountdownBannerView.swift; path = VoiceFilter_iOS/Presentation/Components/CountdownBannerView.swift; sourceTree = SOURCE_ROOT; };
+		B100003A2C10000100000001 /* DifficultySelectionDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DifficultySelectionDialog.swift; path = VoiceFilter_iOS/Presentation/Components/DifficultySelectionDialog.swift; sourceTree = SOURCE_ROOT; };
+		B100003C2C10000100000001 /* FloatingBottomNavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FloatingBottomNavBar.swift; path = VoiceFilter_iOS/Presentation/Components/FloatingBottomNavBar.swift; sourceTree = SOURCE_ROOT; };
+		B100003E2C10000100000001 /* IsometricFilterCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IsometricFilterCanvas.swift; path = VoiceFilter_iOS/Presentation/Components/IsometricFilterCanvas.swift; sourceTree = SOURCE_ROOT; };
+		B10000402C10000100000001 /* IsometricGatePreviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IsometricGatePreviewCard.swift; path = VoiceFilter_iOS/Presentation/Components/IsometricGatePreviewCard.swift; sourceTree = SOURCE_ROOT; };
+		B10000422C10000100000001 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HomeView.swift; path = VoiceFilter_iOS/Presentation/Home/HomeView.swift; sourceTree = SOURCE_ROOT; };
+		B10000442C10000100000001 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HomeViewModel.swift; path = VoiceFilter_iOS/Presentation/Home/HomeViewModel.swift; sourceTree = SOURCE_ROOT; };
+		B10000462C10000100000001 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppRootView.swift; path = VoiceFilter_iOS/Presentation/Navigation/AppRootView.swift; sourceTree = SOURCE_ROOT; };
+		B10000482C10000100000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OnboardingView.swift; path = VoiceFilter_iOS/Presentation/Onboarding/OnboardingView.swift; sourceTree = SOURCE_ROOT; };
+		B100004A2C10000100000001 /* PermissionRequestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PermissionRequestView.swift; path = VoiceFilter_iOS/Presentation/Onboarding/PermissionRequestView.swift; sourceTree = SOURCE_ROOT; };
+		B100004C2C10000100000001 /* PremiumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PremiumView.swift; path = VoiceFilter_iOS/Presentation/Premium/PremiumView.swift; sourceTree = SOURCE_ROOT; };
+		B100004E2C10000100000001 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProfileView.swift; path = VoiceFilter_iOS/Presentation/Profile/ProfileView.swift; sourceTree = SOURCE_ROOT; };
+		B10000502C10000100000001 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ResultView.swift; path = VoiceFilter_iOS/Presentation/Result/ResultView.swift; sourceTree = SOURCE_ROOT; };
+		B10000522C10000100000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = VoiceFilter_iOS/Presentation/Settings/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		B10000542C10000100000001 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SplashView.swift; path = VoiceFilter_iOS/Presentation/Splash/SplashView.swift; sourceTree = SOURCE_ROOT; };
+		B10000562C10000100000001 /* SubjectDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SubjectDetailView.swift; path = VoiceFilter_iOS/Presentation/Subjects/SubjectDetailView.swift; sourceTree = SOURCE_ROOT; };
+		B10000582C10000100000001 /* SubjectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SubjectsView.swift; path = VoiceFilter_iOS/Presentation/Subjects/SubjectsView.swift; sourceTree = SOURCE_ROOT; };
+		B100005A2C10000100000001 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppTheme.swift; path = VoiceFilter_iOS/Presentation/Theme/AppTheme.swift; sourceTree = SOURCE_ROOT; };
+		B100005C2C10000100000001 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = L10n.swift; path = VoiceFilter_iOS/Presentation/Theme/L10n.swift; sourceTree = SOURCE_ROOT; };
+		B100005E2C10000100000001 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioSessionManager.swift; path = VoiceFilter_iOS/Services/Audio/AudioSessionManager.swift; sourceTree = SOURCE_ROOT; };
+		B10000602C10000100000001 /* SoundEffectManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SoundEffectManager.swift; path = VoiceFilter_iOS/Services/Audio/SoundEffectManager.swift; sourceTree = SOURCE_ROOT; };
+		B10000622C10000100000001 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PermissionManager.swift; path = VoiceFilter_iOS/Services/Permissions/PermissionManager.swift; sourceTree = SOURCE_ROOT; };
+		B10000642C10000100000001 /* SocialShareManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SocialShareManager.swift; path = VoiceFilter_iOS/Services/Social/SocialShareManager.swift; sourceTree = SOURCE_ROOT; };
+		B10000662C10000100000001 /* AppleSpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppleSpeechRecognizer.swift; path = VoiceFilter_iOS/Services/Speech/AppleSpeechRecognizer.swift; sourceTree = SOURCE_ROOT; };
+		B10000682C10000100000001 /* SpeechRecognizerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpeechRecognizerProtocol.swift; path = VoiceFilter_iOS/Services/Speech/SpeechRecognizerProtocol.swift; sourceTree = SOURCE_ROOT; };
+		B100006A2C10000100000001 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CameraManager.swift; path = VoiceFilter_iOS/Services/Video/CameraManager.swift; sourceTree = SOURCE_ROOT; };
+		B100006C2C10000100000001 /* IsometricSceneRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IsometricSceneRenderer.swift; path = VoiceFilter_iOS/Services/Video/IsometricSceneRenderer.swift; sourceTree = SOURCE_ROOT; };
+		B100006E2C10000100000001 /* PhotoLibraryExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PhotoLibraryExporter.swift; path = VoiceFilter_iOS/Services/Video/PhotoLibraryExporter.swift; sourceTree = SOURCE_ROOT; };
+		B10000702C10000100000001 /* VideoCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoCompositor.swift; path = VoiceFilter_iOS/Services/Video/VideoCompositor.swift; sourceTree = SOURCE_ROOT; };
+		B10000722C10000100000001 /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoRecorder.swift; path = VoiceFilter_iOS/Services/Video/VideoRecorder.swift; sourceTree = SOURCE_ROOT; };
+		B20000742C10000100000001 /* EvaluatorsAndDifficultyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EvaluatorsAndDifficultyTests.swift; path = VoiceFilter_iOSTests/EvaluatorsAndDifficultyTests.swift; sourceTree = SOURCE_ROOT; };
+		B20000762C10000100000001 /* GameStateMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GameStateMachineTests.swift; path = VoiceFilter_iOSTests/GameStateMachineTests.swift; sourceTree = SOURCE_ROOT; };
+		B20000782C10000100000001 /* IsometricRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IsometricRendererTests.swift; path = VoiceFilter_iOSTests/IsometricRendererTests.swift; sourceTree = SOURCE_ROOT; };
+		B200007A2C10000100000001 /* PronunciationMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PronunciationMatcherTests.swift; path = VoiceFilter_iOSTests/PronunciationMatcherTests.swift; sourceTree = SOURCE_ROOT; };
+		B200007C2C10000100000001 /* VocabularyAndStorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VocabularyAndStorageTests.swift; path = VoiceFilter_iOSTests/VocabularyAndStorageTests.swift; sourceTree = SOURCE_ROOT; };
+		B300007E2C10000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = VoiceFilter_iOS/App/Info.plist; sourceTree = SOURCE_ROOT; };
+		B300007F2C10000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = VoiceFilter_iOS/App/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		B30000812C10000100000001 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = VoiceFilter_iOS/App/LaunchScreen.storyboard; sourceTree = SOURCE_ROOT; };
+		B30000832C10000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = VoiceFilter_iOS/Resources/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		B30000852C10000100000001 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Audio; path = VoiceFilter_iOS/Resources/Audio; sourceTree = SOURCE_ROOT; };
+		B30000872C10000100000001 /* SeedData */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SeedData; path = VoiceFilter_iOS/Resources/SeedData; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C10000012C10000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000012C10000100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -65,6 +181,7 @@
 			isa = PBXGroup;
 			children = (
 				D10000022C10000100000001 /* VoiceFilter_iOS */,
+				D20000022C10000100000001 /* VoiceFilter_iOSTests */,
 				D10000092C10000100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -72,65 +189,90 @@
 		D10000022C10000100000001 /* VoiceFilter_iOS */ = {
 			isa = PBXGroup;
 			children = (
-				D10000032C10000100000001 /* App */,
-				D10000042C10000100000001 /* Core */,
-				D10000052C10000100000001 /* Data */,
-				D10000062C10000100000001 /* Presentation */,
+				B10000082C10000100000001,
+				B100004C2C10000100000001,
+				B100002C2C10000100000001,
+				B10000582C10000100000001,
+				B10000422C10000100000001,
+				B10000202C10000100000001,
+				B10000702C10000100000001,
+				B100005C2C10000100000001,
+				B100006C2C10000100000001,
+				B10000282C10000100000001,
+				B100001C2C10000100000001,
+				B10000462C10000100000001,
+				B100003E2C10000100000001,
+				B10000522C10000100000001,
+				B100002E2C10000100000001,
+				B10000322C10000100000001,
+				B10000062C10000100000001,
+				B10000102C10000100000001,
+				B100000E2C10000100000001,
+				B100006A2C10000100000001,
+				B10000602C10000100000001,
+				B10000022C10000100000001,
+				B100004A2C10000100000001,
+				B100000A2C10000100000001,
+				B100005A2C10000100000001,
+				B100001E2C10000100000001,
+				B10000142C10000100000001,
+				B10000242C10000100000001,
+				B100005E2C10000100000001,
+				B10000722C10000100000001,
+				B100002A2C10000100000001,
+				B100003C2C10000100000001,
+				B100004E2C10000100000001,
+				B10000382C10000100000001,
+				B10000542C10000100000001,
+				B10000682C10000100000001,
+				B10000342C10000100000001,
+				B10000182C10000100000001,
+				B100001A2C10000100000001,
+				B100003A2C10000100000001,
+				B10000042C10000100000001,
+				B10000302C10000100000001,
+				B10000642C10000100000001,
+				B10000262C10000100000001,
+				B10000562C10000100000001,
+				B10000662C10000100000001,
+				B10000402C10000100000001,
+				B100000C2C10000100000001,
+				B10000502C10000100000001,
+				B10000622C10000100000001,
+				B10000482C10000100000001,
+				B10000222C10000100000001,
+				B100006E2C10000100000001,
+				B10000362C10000100000001,
+				B10000442C10000100000001,
+				B10000162C10000100000001,
+				B10000122C10000100000001,
+				B300007E2C10000100000001,
+				B300007F2C10000100000001,
+				B30000812C10000100000001,
+				B30000832C10000100000001,
+				B30000852C10000100000001,
+				B30000872C10000100000001,
 			);
-			path = VoiceFilter_iOS;
+			name = VoiceFilter_iOS;
 			sourceTree = "<group>";
 		};
-		D10000032C10000100000001 /* App */ = {
+		D20000022C10000100000001 /* VoiceFilter_iOSTests */ = {
 			isa = PBXGroup;
 			children = (
-				B10000012C10000100000001 /* VoiceFilterApp.swift */,
-				B10000022C10000100000001 /* AppConfiguration.swift */,
-				B10000112C10000100000001 /* Info.plist */,
+				B200007A2C10000100000001,
+				B20000742C10000100000001,
+				B200007C2C10000100000001,
+				B20000782C10000100000001,
+				B20000762C10000100000001,
 			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		D10000042C10000100000001 /* Core */ = {
-			isa = PBXGroup;
-			children = (
-				B10000032C10000100000001 /* AudioSessionManager.swift */,
-				B10000042C10000100000001 /* SpeechRecognizerProtocol.swift */,
-				B10000052C10000100000001 /* AppleSpeechRecognizer.swift */,
-				B10000062C10000100000001 /* CameraManager.swift */,
-				B10000072C10000100000001 /* VideoRecorder.swift */,
-				B10000082C10000100000001 /* PhotoLibraryExporter.swift */,
-				B10000092C10000100000001 /* PermissionManager.swift */,
-				B10000202C10000100000001 /* VideoCompositor.swift */,
-				B10000212C10000100000001 /* SocialShareManager.swift */,
-			);
-			path = Core;
-			sourceTree = "<group>";
-		};
-		D10000052C10000100000001 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				B100000A2C10000100000001 /* DifficultyLevel.swift */,
-				B100000B2C10000100000001 /* WordItem.swift */,
-			);
-			path = Data;
-			sourceTree = "<group>";
-		};
-		D10000062C10000100000001 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				B100000C2C10000100000001 /* CameraPreviewView.swift */,
-				B100000D2C10000100000001 /* CountdownBannerView.swift */,
-				B100000E2C10000100000001 /* PermissionRequestView.swift */,
-				B100000F2C10000100000001 /* CameraRecordViewModel.swift */,
-				B10000102C10000100000001 /* CameraRecordView.swift */,
-			);
-			path = Presentation;
+			name = VoiceFilter_iOSTests;
 			sourceTree = "<group>";
 		};
 		D10000092C10000100000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				B10000002C10000100000001 /* VoiceFilter_iOS.app */,
+				B20000002C10000100000001 /* VoiceFilter_iOSTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -155,6 +297,23 @@
 			productReference = B10000002C10000100000001 /* VoiceFilter_iOS.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E20000012C10000100000001 /* VoiceFilter_iOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F20000012C10000100000001 /* Build configuration list for PBXNativeTarget "VoiceFilter_iOSTests" */;
+			buildPhases = (
+				C20000022C10000100000001 /* Sources */,
+				C20000012C10000100000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C90000022C10000100000001 /* PBXTargetDependency */,
+			);
+			name = VoiceFilter_iOSTests;
+			productName = VoiceFilter_iOSTests;
+			productReference = B20000002C10000100000001 /* VoiceFilter_iOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -162,13 +321,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-					E10000012C10000100000001 = {
-						CreatedOnToolsVersion = 15.0;
-					};
-				};
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
 			};
 			buildConfigurationList = 010000022C10000100000001 /* Build configuration list for PBXProject "VoiceFilter_iOS" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -176,6 +330,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				vi,
 				Base,
 			);
 			mainGroup = D10000012C10000100000001;
@@ -184,6 +339,7 @@
 			projectRoot = "";
 			targets = (
 				E10000012C10000100000001 /* VoiceFilter_iOS */,
+				E20000012C10000100000001 /* VoiceFilter_iOSTests */,
 			);
 		};
 /* End PBXProject section */
@@ -193,6 +349,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A30000802C10000100000001 /* PrivacyInfo.xcprivacy in Resources */,
+				A30000822C10000100000001 /* LaunchScreen.storyboard in Resources */,
+				A30000842C10000100000001 /* Assets.xcassets in Resources */,
+				A30000862C10000100000001 /* Audio in Resources */,
+				A30000882C10000100000001 /* SeedData in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -203,52 +364,106 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000012C10000100000001 /* VoiceFilterApp.swift in Sources */,
-				A10000022C10000100000001 /* AppConfiguration.swift in Sources */,
-				A10000032C10000100000001 /* AudioSessionManager.swift in Sources */,
-				A10000042C10000100000001 /* SpeechRecognizerProtocol.swift in Sources */,
-				A10000052C10000100000001 /* AppleSpeechRecognizer.swift in Sources */,
-				A10000062C10000100000001 /* CameraManager.swift in Sources */,
-				A10000072C10000100000001 /* VideoRecorder.swift in Sources */,
-				A10000082C10000100000001 /* PhotoLibraryExporter.swift in Sources */,
-				A10000092C10000100000001 /* PermissionManager.swift in Sources */,
-				A100000A2C10000100000001 /* DifficultyLevel.swift in Sources */,
-				A100000B2C10000100000001 /* WordItem.swift in Sources */,
-				A100000C2C10000100000001 /* CameraPreviewView.swift in Sources */,
-				A100000D2C10000100000001 /* CountdownBannerView.swift in Sources */,
-				A100000E2C10000100000001 /* PermissionRequestView.swift in Sources */,
-				A100000F2C10000100000001 /* CameraRecordViewModel.swift in Sources */,
-				A10000102C10000100000001 /* CameraRecordView.swift in Sources */,
-				A10000202C10000100000001 /* VideoCompositor.swift in Sources */,
-				A10000212C10000100000001 /* SocialShareManager.swift in Sources */,
+				A10000032C10000100000001 /* AppConfiguration.swift in Sources */,
+				A10000052C10000100000001 /* VoiceFilterApp.swift in Sources */,
+				A10000072C10000100000001 /* LocalVideoStore.swift in Sources */,
+				A10000092C10000100000001 /* SupabaseRemoteDataSource.swift in Sources */,
+				A100000B2C10000100000001 /* BookmarkRepository.swift in Sources */,
+				A100000D2C10000100000001 /* PurchaseRepository.swift in Sources */,
+				A100000F2C10000100000001 /* SettingsRepository.swift in Sources */,
+				A10000112C10000100000001 /* VideoRepository.swift in Sources */,
+				A10000132C10000100000001 /* VocabularyRepository.swift in Sources */,
+				A10000152C10000100000001 /* CategoryRushEvaluator.swift in Sources */,
+				A10000172C10000100000001 /* GameStateMachine.swift in Sources */,
+				A10000192C10000100000001 /* TongueTwisterEvaluator.swift in Sources */,
+				A100001B2C10000100000001 /* PhoneticAlgorithms.swift in Sources */,
+				A100001D2C10000100000001 /* PronunciationMatcher.swift in Sources */,
+				A100001F2C10000100000001 /* DifficultyLevel.swift in Sources */,
+				A10000212C10000100000001 /* GameModels.swift in Sources */,
+				A10000232C10000100000001 /* GameModeType.swift in Sources */,
+				A10000252C10000100000001 /* RecordedVideo.swift in Sources */,
+				A10000272C10000100000001 /* Subject.swift in Sources */,
+				A10000292C10000100000001 /* WordItem.swift in Sources */,
+				A100002B2C10000100000001 /* RepositoryProtocols.swift in Sources */,
+				A100002D2C10000100000001 /* CategoryRushCard.swift in Sources */,
+				A100002F2C10000100000001 /* ChallengeView.swift in Sources */,
+				A10000312C10000100000001 /* ChallengeViewModel.swift in Sources */,
+				A10000332C10000100000001 /* TongueTwisterCard.swift in Sources */,
+				A10000352C10000100000001 /* CameraPreviewView.swift in Sources */,
+				A10000372C10000100000001 /* ConfettiView.swift in Sources */,
+				A10000392C10000100000001 /* CountdownBannerView.swift in Sources */,
+				A100003B2C10000100000001 /* DifficultySelectionDialog.swift in Sources */,
+				A100003D2C10000100000001 /* FloatingBottomNavBar.swift in Sources */,
+				A100003F2C10000100000001 /* IsometricFilterCanvas.swift in Sources */,
+				A10000412C10000100000001 /* IsometricGatePreviewCard.swift in Sources */,
+				A10000432C10000100000001 /* HomeView.swift in Sources */,
+				A10000452C10000100000001 /* HomeViewModel.swift in Sources */,
+				A10000472C10000100000001 /* AppRootView.swift in Sources */,
+				A10000492C10000100000001 /* OnboardingView.swift in Sources */,
+				A100004B2C10000100000001 /* PermissionRequestView.swift in Sources */,
+				A100004D2C10000100000001 /* PremiumView.swift in Sources */,
+				A100004F2C10000100000001 /* ProfileView.swift in Sources */,
+				A10000512C10000100000001 /* ResultView.swift in Sources */,
+				A10000532C10000100000001 /* SettingsView.swift in Sources */,
+				A10000552C10000100000001 /* SplashView.swift in Sources */,
+				A10000572C10000100000001 /* SubjectDetailView.swift in Sources */,
+				A10000592C10000100000001 /* SubjectsView.swift in Sources */,
+				A100005B2C10000100000001 /* AppTheme.swift in Sources */,
+				A100005D2C10000100000001 /* L10n.swift in Sources */,
+				A100005F2C10000100000001 /* AudioSessionManager.swift in Sources */,
+				A10000612C10000100000001 /* SoundEffectManager.swift in Sources */,
+				A10000632C10000100000001 /* PermissionManager.swift in Sources */,
+				A10000652C10000100000001 /* SocialShareManager.swift in Sources */,
+				A10000672C10000100000001 /* AppleSpeechRecognizer.swift in Sources */,
+				A10000692C10000100000001 /* SpeechRecognizerProtocol.swift in Sources */,
+				A100006B2C10000100000001 /* CameraManager.swift in Sources */,
+				A100006D2C10000100000001 /* IsometricSceneRenderer.swift in Sources */,
+				A100006F2C10000100000001 /* PhotoLibraryExporter.swift in Sources */,
+				A10000712C10000100000001 /* VideoCompositor.swift in Sources */,
+				A10000732C10000100000001 /* VideoRecorder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000022C10000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000752C10000100000001 /* EvaluatorsAndDifficultyTests.swift in Sources */,
+				A20000772C10000100000001 /* GameStateMachineTests.swift in Sources */,
+				A20000792C10000100000001 /* IsometricRendererTests.swift in Sources */,
+				A200007B2C10000100000001 /* PronunciationMatcherTests.swift in Sources */,
+				A200007D2C10000100000001 /* VocabularyAndStorageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C90000022C10000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000012C10000100000001 /* VoiceFilter_iOS */;
+			targetProxy = C90000012C10000100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		010000032C10000100000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -256,59 +471,61 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
 		F10000022C10000100000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = VoiceFilter_iOS/App/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				PRODUCT_NAME = VoiceFilter_iOS;
 			};
 			name = Debug;
 		};
 		F10000032C10000100000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = VoiceFilter_iOS/App/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				PRODUCT_NAME = VoiceFilter_iOS;
+			};
+			name = Release;
+		};
+		F20000022C10000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/$(BUNDLE_EXECUTABLE_NAME)";
+			};
+			name = Debug;
+		};
+		F20000032C10000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/$(BUNDLE_EXECUTABLE_NAME)";
 			};
 			name = Release;
 		};
@@ -329,6 +546,15 @@
 			buildConfigurations = (
 				F10000022C10000100000001 /* Debug */,
 				F10000032C10000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F20000012C10000100000001 /* Build configuration list for PBXNativeTarget "VoiceFilter_iOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000022C10000100000001 /* Debug */,
+				F20000032C10000100000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

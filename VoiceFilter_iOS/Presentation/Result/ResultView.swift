@@ -1,334 +1,297 @@
-//
-//  ResultView.swift
-//  VoiceFilter_iOS
-//
-//  Màn hình Kết Quả Trận Đấu (ResultScreen):
-//  - Hiển thị Điểm số, Đánh giá số sao (1-3 sao), Tỷ lệ chính xác, Combo cao nhất
-//  - Trình phát video xem lại thước phim AR đã ghép Watermark & SFX (AVPlayer)
-//  - Nút chia sẻ 1-chạm (One-tap Share) trực tiếp lên TikTok, Instagram Stories, Facebook
-//  - Nút Lưu video chất lượng cao vào Thư viện ảnh (Photo Library)
-//  - Nút Chơi lại và Về trang chủ
-//
-
 import SwiftUI
 import AVKit
 
 public struct ResultView: View {
+    @EnvironmentObject private var settings: SettingsRepository
+    @EnvironmentObject private var videoRepo: VideoRepository
+
     public let result: GameResult
+    public let subject: Subject
+    public let difficulty: DifficultyLevel
+    public let gameMode: GameModeType
     public let videoURL: URL
     public let onPlayAgain: () -> Void
     public let onGoHome: () -> Void
 
     @State private var player: AVPlayer?
+    @State private var loopObserver: NSObjectProtocol?
     @State private var isSaving = false
+    @State private var isSaved = false
     @State private var saveMessage: String?
     @State private var showShareSheet = false
-    @State private var alertMessage: String? = nil
-    @State private var showAlert = false
+    @State private var shareAlertMessage: String? = nil
 
     private let shareManager = SocialShareManager.shared
 
     public init(
         result: GameResult,
+        subject: Subject,
+        difficulty: DifficultyLevel,
+        gameMode: GameModeType,
         videoURL: URL,
         onPlayAgain: @escaping () -> Void,
         onGoHome: @escaping () -> Void
     ) {
         self.result = result
+        self.subject = subject
+        self.difficulty = difficulty
+        self.gameMode = gameMode
         self.videoURL = videoURL
         self.onPlayAgain = onPlayAgain
         self.onGoHome = onGoHome
     }
 
     public var body: some View {
+        let lang = settings.language
+
         ZStack {
-            Color.black.ignoresSafeArea()
+            AppTheme.backgroundLight.ignoresSafeArea()
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 20) {
-                    // Header Tiêu đề
-                    Text(result.stars == 3 ? "🎉 EXCELLENT!" : (result.stars == 2 ? "👏 GREAT JOB!" : "💪 KEEP GOING!"))
-                        .font(.system(size: 28, weight: .black, design: .rounded))
-                        .foregroundColor(Color(red: 0.65, green: 0.93, blue: 0.15))
-                        .padding(.top, 24)
+            if result.stars >= 2 {
+                ConfettiView().ignoresSafeArea()
+            }
 
-                    // Đánh giá Sao (1 - 3 sao)
-                    HStack(spacing: 8) {
-                        ForEach(1...3, id: \.self) { idx in
-                            Image(systemName: idx <= result.stars ? "star.fill" : "star")
-                                .font(.system(size: 32))
-                                .foregroundColor(idx <= result.stars ? .yellow : .gray.opacity(0.5))
-                        }
+            VStack(spacing: 14) {
+                // Top Bar
+                HStack {
+                    Button(action: onGoHome) {
+                        Image(systemName: "house.fill")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundColor(AppTheme.primaryBlue)
+                            .frame(width: 40, height: 40)
+                            .background(AppTheme.chipInactiveBg)
+                            .clipShape(Circle())
                     }
 
-                    // Thẻ Video Preview phát lại thước phim AR đã ghép Watermark
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text("Your finished AR clip:")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundColor(.white.opacity(0.8))
-                            Spacer()
-                            HStack(spacing: 4) {
-                                Circle().fill(Color(red: 0.65, green: 0.93, blue: 0.15)).frame(width: 6, height: 6)
-                                Text("Watermark & SFX applied")
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .foregroundColor(Color(red: 0.65, green: 0.93, blue: 0.15))
-                            }
-                        }
+                    Spacer()
 
-                        if let player = player {
-                            VideoPlayer(player: player)
-                                .frame(height: 320)
-                                .cornerRadius(16)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .stroke(Color.white.opacity(0.15), lineWidth: 1)
-                                )
-                        }
-                    }
-                    .padding(.horizontal, 20)
+                    Text(L10n.t("Challenge Complete!", vi: "Hoàn Thành Thử Thách!", lang: lang))
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundColor(AppTheme.textPrimary)
 
-                    // Lưới Thống kê kết quả
-                    VStack(spacing: 12) {
-                        HStack(spacing: 12) {
-                            StatBox(title: "Total Score", value: "\(result.finalScore)", icon: "star.fill", color: .yellow)
-                            StatBox(title: "Words Cleared", value: "\(result.wordsCompleted)/\(result.totalWords)", icon: "checkmark.circle.fill", color: Color(red: 0.65, green: 0.93, blue: 0.15))
-                        }
-                        HStack(spacing: 12) {
-                            StatBox(title: "Accuracy", value: "\(Int(result.accuracyPercent))%", icon: "target", color: .cyan)
-                            StatBox(title: "Combo Max", value: "x\(result.maxCombo)", icon: "flame.fill", color: .orange)
-                        }
-                    }
-                    .padding(.horizontal, 20)
+                    Spacer()
 
-                    // Thông báo đã lưu
-                    if let msg = saveMessage {
-                        Text(msg)
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.green)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
-                            .background(Color.green.opacity(0.15))
-                            .cornerRadius(12)
-                    }
-
-                    // MARK: - Mục Chia Sẻ Mạng Xã Hội 1-Chạm (Viral One-Tap Sharing)
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Share to social media:")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.white.opacity(0.7))
-                            .padding(.horizontal, 20)
-
-                        HStack(spacing: 10) {
-                            // 1. TikTok 1-chạm
-                            Button(action: shareToTikTok) {
-                                HStack(spacing: 6) {
-                                    Text("🎵")
-                                    Text("TikTok")
-                                        .font(.system(size: 14, weight: .black))
-                                }
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .background(Color(red: 0.1, green: 0.1, blue: 0.12))
-                                .cornerRadius(16)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .stroke(Color.cyan.opacity(0.6), lineWidth: 1.5)
-                                )
-                            }
-
-                            // 2. Instagram Story 1-chạm
-                            Button(action: shareToInstagram) {
-                                HStack(spacing: 6) {
-                                    Text("📸")
-                                    Text("IG Story")
-                                        .font(.system(size: 14, weight: .black))
-                                }
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .background(
-                                    LinearGradient(
-                                        colors: [Color(red: 0.88, green: 0.19, blue: 0.42), Color(red: 0.98, green: 0.70, blue: 0.22)],
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
-                                .cornerRadius(16)
-                            }
-
-                            // 3. Facebook 1-chạm
-                            Button(action: shareToFacebook) {
-                                HStack(spacing: 6) {
-                                    Text("📘")
-                                    Text("Facebook")
-                                        .font(.system(size: 14, weight: .bold))
-                                }
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .background(Color(red: 0.18, green: 0.44, blue: 0.88))
-                                .cornerRadius(16)
-                            }
-                        }
-                        .padding(.horizontal, 20)
-                    }
-
-                    // Nhóm nút Lưu & Chia sẻ hệ thống
-                    HStack(spacing: 12) {
-                        Button(action: saveVideo) {
-                            HStack(spacing: 6) {
-                                if isSaving {
-                                    ProgressView().tint(.white).scaleEffect(0.8)
-                                } else {
-                                    Image(systemName: "square.and.arrow.down.fill")
-                                }
-                                Text(isSaving ? "Saving..." : "Save to Library")
-                            }
+                    Button(action: onPlayAgain) {
+                        Image(systemName: "xmark")
                             .font(.system(size: 15, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(.ultraThinMaterial)
-                            .cornerRadius(20)
-                        }
-                        .disabled(isSaving)
-
-                        Button(action: { showShareSheet = true }) {
-                            HStack(spacing: 6) {
-                                Image(systemName: "square.and.arrow.up.fill")
-                                Text("More...")
-                            }
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(.ultraThinMaterial)
-                            .cornerRadius(20)
-                        }
+                            .foregroundColor(AppTheme.textSecondary)
+                            .frame(width: 40, height: 40)
+                            .background(AppTheme.chipInactiveBg)
+                            .clipShape(Circle())
                     }
-                    .padding(.horizontal, 20)
+                }
 
-                    // Nhóm nút Chơi lại & Trang chủ
-                    VStack(spacing: 12) {
-                        Button(action: onPlayAgain) {
-                            HStack(spacing: 8) {
-                                Image(systemName: "arrow.counterclockwise")
-                                Text("Play Again")
-                            }
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(.black)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background(Color(red: 0.65, green: 0.93, blue: 0.15))
+                // 1-3 Stars
+                HStack(spacing: 8) {
+                    ForEach(1...3, id: \.self) { idx in
+                        Image(systemName: idx <= result.stars ? "star.fill" : "star")
+                            .font(.system(size: 32))
+                            .foregroundColor(idx <= result.stars ? Color(hex: 0xFFB300) : Color(hex: 0xCBD5E1))
+                    }
+                }
+
+                // 3 Stat Cards
+                HStack(spacing: 10) {
+                    statCard(title: L10n.t("Score", vi: "Điểm", lang: lang), value: "\(result.finalScore)", color: AppTheme.primaryBlue)
+                    statCard(title: L10n.t("Words", vi: "Từ", lang: lang), value: "\(result.wordsCompleted)", color: AppTheme.successGreen)
+                    statCard(title: L10n.t("Max Combo", vi: "Combo", lang: lang), value: "\(result.maxCombo)x", color: Color(hex: 0xF59E0B))
+                }
+
+                // Video Preview Card
+                ZStack {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color(hex: 0x0F172A))
+
+                    if let player = player {
+                        VideoPlayer(player: player)
                             .cornerRadius(24)
-                        }
+                    }
 
-                        Button(action: onGoHome) {
-                            Text("Back to Home")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundColor(.white.opacity(0.8))
-                                .padding(.vertical, 10)
+                    VStack {
+                        HStack {
+                            Text("\(subject.localizedTitle(lang)) • \(difficulty.localizedLabel(lang))")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(difficulty.badgeColor)
+                                .clipShape(Capsule())
+
+                            Spacer()
+
+                            HStack(spacing: 4) {
+                                Image(systemName: "waveform")
+                                    .font(.system(size: 11))
+                                    .foregroundColor(AppTheme.neonGreen)
+                                Text("Voice Filter")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .foregroundColor(.white)
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Color.black.opacity(0.55))
+                            .cornerRadius(12)
+                        }
+                        Spacer()
+                    }
+                    .padding(14)
+                }
+                .frame(maxHeight: .infinity)
+
+                if let msg = saveMessage {
+                    Text(msg)
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(AppTheme.successGreen)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        .background(AppTheme.successGreen.opacity(0.12))
+                        .clipShape(Capsule())
+                }
+
+                // 1-Tap Social Share Strip
+                HStack(spacing: 10) {
+                    socialButton(title: "TikTok", color: Color(hex: 0x111827)) {
+                        shareManager.shareToTikTok(videoURL: videoURL) { ok, err in
+                            if !ok { shareAlertMessage = err ?? "Unable to open TikTok." }
                         }
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 32)
+                    socialButton(title: "IG Story", color: Color(hex: 0xE1306C)) {
+                        shareManager.shareToInstagramStories(videoURL: videoURL) { ok, err in
+                            if !ok { shareAlertMessage = err ?? "Unable to open Instagram." }
+                        }
+                    }
+                    socialButton(title: "Facebook", color: Color(hex: 0x1877F2)) {
+                        shareManager.shareToFacebookStories(videoURL: videoURL) { ok, err in
+                            if !ok { shareAlertMessage = err ?? "Unable to open Facebook." }
+                        }
+                    }
+                }
+
+                // Primary Action Row: Retry | Save Video | Share Sheet
+                HStack(spacing: 12) {
+                    Button(action: onPlayAgain) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.counterclockwise")
+                            Text(L10n.t("Retry", vi: "Thử Lại", lang: lang))
+                        }
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(AppTheme.primaryBlue)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(AppTheme.surfaceWhite)
+                        .cornerRadius(26)
+                        .overlay(RoundedRectangle(cornerRadius: 26).stroke(AppTheme.primaryBlue, lineWidth: 1.5))
+                    }
+
+                    Button(action: saveVideo) {
+                        HStack(spacing: 6) {
+                            if isSaving {
+                                ProgressView().tint(.white)
+                            } else {
+                                Image(systemName: isSaved ? "checkmark.circle.fill" : "arrow.down.circle.fill")
+                            }
+                            Text(isSaved ? L10n.t("Saved", vi: "Đã Lưu", lang: lang) : L10n.t("Save Video", vi: "Lưu Video", lang: lang))
+                        }
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(isSaved ? AppTheme.successGreen : AppTheme.primaryBlue)
+                        .cornerRadius(26)
+                    }
+                    .disabled(isSaving)
+
+                    Button(action: { showShareSheet = true }) {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(AppTheme.primaryBlue)
+                            .frame(width: 52, height: 52)
+                            .background(AppTheme.chipInactiveBg)
+                            .clipShape(Circle())
+                    }
                 }
             }
+            .padding(20)
         }
         .onAppear {
-            let p = AVPlayer(url: videoURL)
-            self.player = p
+            let item = AVPlayerItem(url: videoURL)
+            let p = AVPlayer(playerItem: item)
+            player = p
+            loopObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { _ in
+                p.seek(to: .zero)
+                p.play()
+            }
             p.play()
         }
         .onDisappear {
+            if let obs = loopObserver { NotificationCenter.default.removeObserver(obs) }
             player?.pause()
             player = nil
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(activityItems: [videoURL])
         }
-        .alert(isPresented: $showAlert) {
+        .alert(isPresented: Binding(get: { shareAlertMessage != nil }, set: { if !$0 { shareAlertMessage = nil } })) {
             Alert(
                 title: Text("Share"),
-                message: Text(alertMessage ?? ""),
-                primaryButton: .default(Text("Open Share Sheet")) {
-                    showShareSheet = true
-                },
-                secondaryButton: .cancel(Text("Close"))
+                message: Text(shareAlertMessage ?? ""),
+                primaryButton: .default(Text("Share Sheet")) { showShareSheet = true },
+                secondaryButton: .cancel()
             )
+        }
+    }
+
+    private func statCard(title: String, value: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Text(title)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundColor(AppTheme.textSecondary)
+            Text(value)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(color)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(AppTheme.surfaceWhite)
+        .cornerRadius(14)
+        .shadow(color: Color.black.opacity(0.04), radius: 6, x: 0, y: 2)
+    }
+
+    private func socialButton(title: String, color: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(color)
+                .cornerRadius(14)
         }
     }
 
     private func saveVideo() {
         isSaving = true
-        PhotoLibraryExporter.shared.saveVideoToAlbum(fileURL: videoURL) { result in
-            DispatchQueue.main.async {
-                self.isSaving = false
-                switch result {
-                case .success:
-                    self.saveMessage = "Video saved to Photo Library!"
-                case .failure(let err):
-                    self.saveMessage = "Save error: \(err.localizedDescription)"
-                }
+        _ = try? videoRepo.saveVideo(
+            from: videoURL,
+            subject: subject,
+            difficulty: difficulty,
+            gameMode: gameMode,
+            durationSeconds: max(Int(result.timeElapsedSeconds), 1),
+            wordsCompleted: result.wordsCompleted,
+            score: result.finalScore,
+            stars: result.stars
+        )
+
+        PhotoLibraryExporter.shared.saveVideoToAlbum(fileURL: videoURL) { exportResult in
+            isSaving = false
+            isSaved = true
+            switch exportResult {
+            case .success:
+                saveMessage = L10n.t("Saved to Photos & My Videos!", vi: "Đã lưu vào Thư viện ảnh & Video của tôi!", lang: settings.language)
+            case .failure:
+                saveMessage = L10n.t("Saved to My Videos!", vi: "Đã lưu vào Video của tôi!", lang: settings.language)
             }
         }
-    }
-
-    private func shareToInstagram() {
-        shareManager.shareToInstagramStories(videoURL: videoURL) { success, errMsg in
-            if !success {
-                self.alertMessage = errMsg ?? "Couldn't open Instagram Stories."
-                self.showAlert = true
-            }
-        }
-    }
-
-    private func shareToTikTok() {
-        shareManager.shareToTikTok(videoURL: videoURL) { success, errMsg in
-            if !success {
-                self.alertMessage = errMsg ?? "Couldn't open TikTok."
-                self.showAlert = true
-            }
-        }
-    }
-
-    private func shareToFacebook() {
-        shareManager.shareToFacebookStories(videoURL: videoURL) { success, errMsg in
-            if !success {
-                self.alertMessage = errMsg ?? "Couldn't open Facebook Stories."
-                self.showAlert = true
-            }
-        }
-    }
-}
-
-private struct StatBox: View {
-    let title: String
-    let value: String
-    let icon: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 22))
-                .foregroundColor(color)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.white.opacity(0.6))
-                Text(value)
-                    .font(.system(size: 18, weight: .black, design: .rounded))
-                    .foregroundColor(.white)
-            }
-            Spacer()
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(Color(red: 0.12, green: 0.12, blue: 0.14))
-        .cornerRadius(16)
     }
 }
 

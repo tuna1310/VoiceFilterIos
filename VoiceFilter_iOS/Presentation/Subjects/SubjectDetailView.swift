@@ -1,221 +1,137 @@
-//
-//  SubjectDetailView.swift
-//  VoiceFilter_iOS
-//
-//  Màn hình Chi Tiết Chủ Đề (SubjectDetailScreen):
-//  - Header chủ đề với dải màu gradient và số người học
-//  - Bộ chọn 3 Cấp độ khó: Dễ (Basic) / Vừa (Medium) / Khó (Advanced)
-//  - Danh sách từ vựng chi tiết kèm phiên âm IPA & Mẹo phát âm tiếng Việt
-//  - Nút Bookmark yêu thích
-//  - Nút Bắt đầu Thử Thách AR
-//
-
 import SwiftUI
 
 public struct SubjectDetailView: View {
+    @EnvironmentObject private var settings: SettingsRepository
+    @EnvironmentObject private var vocabRepo: VocabularyRepository
+    @EnvironmentObject private var bookmarkRepo: BookmarkRepository
+
     public let subject: Subject
+    public let initialDifficulty: DifficultyLevel
     public let onStartChallenge: (Subject, DifficultyLevel, GameModeType) -> Void
     public let onBack: () -> Void
 
-    @State private var selectedDifficulty: DifficultyLevel = .basic
-    @State private var selectedGameMode: GameModeType = .voiceRunner
-    @ObservedObject private var vocabRepo = VocabularyRepository.shared
+    @State private var showDifficultyDialog = false
 
     public init(
         subject: Subject,
+        initialDifficulty: DifficultyLevel = .basic,
         onStartChallenge: @escaping (Subject, DifficultyLevel, GameModeType) -> Void,
         onBack: @escaping () -> Void
     ) {
         self.subject = subject
+        self.initialDifficulty = initialDifficulty
         self.onStartChallenge = onStartChallenge
         self.onBack = onBack
     }
 
     public var body: some View {
-        ZStack(alignment: .bottom) {
-            Color(red: 0.07, green: 0.07, blue: 0.09).ignoresSafeArea()
+        let lang = settings.language
+        let isBookmarked = bookmarkRepo.isBookmarked(subjectKey: subject.key)
+        let sampleWord = vocabRepo.getWords(for: subject, difficulty: initialDifficulty, gameMode: .voiceRunner).first
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 20) {
-                    // Header Banner
-                    headerBanner
+        ZStack {
+            AppTheme.backgroundLight.ignoresSafeArea()
 
-                    // Bộ Chọn Cấp Độ Khó
-                    difficultyPicker
-
-                    // Bộ Chọn Chế Độ Chơi
-                    gameModePicker
-
-                    // Danh Sách Từ Vựng Xem Trước
-                    wordsPreviewList
-
-                    Spacer(minLength: 100)
-                }
-            }
-
-            // Nút Bắt Đầu Thử Thách Cố Định Dưới Đáy
-            bottomCTAButton
-        }
-    }
-
-    private var headerBanner: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Button(action: onBack) {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white)
-                        .padding(10)
-                        .background(.ultraThinMaterial)
-                        .clipShape(Circle())
-                }
-                Spacer()
-            }
-
-            HStack {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(subject.emoji)
-                        .font(.system(size: 40))
-
-                    Text(subject.titleVi)
-                        .font(.system(size: 26, weight: .black, design: .rounded))
-                        .foregroundColor(.white)
-
-                    Text("\(subject.titleEn) • \(subject.learnersCount) learners")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.white.opacity(0.8))
-                }
-                Spacer()
-            }
-        }
-        .padding(20)
-        .background(
-            LinearGradient(
-                colors: [subject.cardColor, subject.accentColor],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
-    }
-
-    private var difficultyPicker: some View {
-        HStack(spacing: 8) {
-            ForEach(DifficultyLevel.allCases) { diff in
-                Button(action: {
-                    withAnimation { selectedDifficulty = diff }
-                }) {
-                    Text(diff.displayName)
-                        .font(.system(size: 13, weight: selectedDifficulty == diff ? .bold : .medium))
-                        .foregroundColor(selectedDifficulty == diff ? .black : .white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(selectedDifficulty == diff ? Color(red: 0.65, green: 0.93, blue: 0.15) : Color(red: 0.14, green: 0.14, blue: 0.16))
-                        .cornerRadius(14)
-                }
-            }
-        }
-        .padding(.horizontal, 20)
-    }
-
-    private var gameModePicker: some View {
-        HStack(spacing: 8) {
-            ForEach(GameModeType.allCases) { mode in
-                Button(action: {
-                    withAnimation { selectedGameMode = mode }
-                }) {
-                    HStack(spacing: 4) {
-                        Text(mode.emoji)
-                        Text(mode.titleEn)
-                            .font(.system(size: 12, weight: selectedGameMode == mode ? .bold : .medium))
+            VStack(spacing: 14) {
+                // Top Bar
+                HStack {
+                    Button(action: onBack) {
+                        Image(systemName: "arrow.left")
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundColor(AppTheme.textPrimary)
+                            .frame(width: 40, height: 40)
                     }
-                    .foregroundColor(selectedGameMode == mode ? .black : .white.opacity(0.8))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .background(selectedGameMode == mode ? Color.white : Color(red: 0.12, green: 0.12, blue: 0.14))
-                    .cornerRadius(12)
+
+                    Spacer()
+
+                    VStack(spacing: 2) {
+                        Text(subject.localizedTitle(lang))
+                            .font(.system(size: 22, weight: .bold))
+                            .foregroundColor(AppTheme.primaryBlue)
+                        Text(L10n.learners(subject.learnersCount, lang: lang))
+                            .font(.system(size: 13))
+                            .foregroundColor(AppTheme.textSecondary)
+                    }
+
+                    Spacer()
+
+                    Button(action: { bookmarkRepo.toggleBookmark(subjectKey: subject.key) }) {
+                        Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 22))
+                            .foregroundColor(AppTheme.primaryBlue)
+                            .frame(width: 40, height: 40)
+                    }
                 }
-            }
-        }
-        .padding(.horizontal, 20)
-    }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
 
-    private var wordsPreviewList: some View {
-        let words = vocabRepo.getWords(for: subject, difficulty: selectedDifficulty)
+                // Large 3D Isometric Gate Preview Card
+                ZStack {
+                    IsometricGatePreviewCard(
+                        word: sampleWord?.word ?? subject.titleEn,
+                        phonetic: sampleWord?.phonetic,
+                        accentUIColor: subject.cardUIColor,
+                        isLarge: true
+                    )
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Word List (\(words.count) words)")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.white)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-
-            LazyVStack(spacing: 10) {
-                ForEach(words) { item in
-                    HStack(alignment: .top, spacing: 14) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack {
-                                Text(item.word)
-                                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    VStack {
+                        HStack {
+                            HStack(spacing: 6) {
+                                Image(systemName: "mic.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(AppTheme.neonGreen)
+                                Text("Voice Filter Challenge")
+                                    .font(.system(size: 13, weight: .bold))
                                     .foregroundColor(.white)
-                                Text(item.phonetic)
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundColor(Color(red: 0.65, green: 0.93, blue: 0.15))
                             }
-                            if !item.tip.isEmpty {
-                                Text(item.tip)
-                                    .font(.system(size: 12))
-                                    .foregroundColor(.gray)
-                                    .lineLimit(2)
-                            }
-                        }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Color.black.opacity(0.55))
+                            .cornerRadius(14)
 
+                            Spacer()
+
+                            Text("\(subject.emoji) \(subject.localizedTitle(lang))")
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Color.black.opacity(0.55))
+                                .cornerRadius(14)
+                        }
                         Spacer()
-
-                        Button(action: {
-                            vocabRepo.toggleBookmark(wordId: item.id)
-                        }) {
-                            Image(systemName: vocabRepo.isBookmarked(wordId: item.id) ? "bookmark.fill" : "bookmark")
-                                .font(.system(size: 16))
-                                .foregroundColor(vocabRepo.isBookmarked(wordId: item.id) ? Color(red: 0.65, green: 0.93, blue: 0.15) : .gray)
-                        }
                     }
-                    .padding(14)
-                    .background(Color(red: 0.12, green: 0.12, blue: 0.14))
-                    .cornerRadius(16)
+                    .padding(16)
                 }
-            }
-            .padding(.horizontal, 20)
-        }
-    }
-
-    private var bottomCTAButton: some View {
-        VStack {
-            Button(action: {
-                onStartChallenge(subject, selectedDifficulty, selectedGameMode)
-            }) {
-                HStack(spacing: 8) {
-                    Image(systemName: "camera.fill")
-                    Text("Start AR Challenge")
-                }
-                .font(.system(size: 16, weight: .bold))
-                .foregroundColor(.black)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(Color(red: 0.65, green: 0.93, blue: 0.15))
                 .cornerRadius(24)
-                .shadow(color: Color(red: 0.65, green: 0.93, blue: 0.15).opacity(0.4), radius: 10, x: 0, y: 4)
+                .shadow(color: Color.black.opacity(0.14), radius: 12, x: 0, y: 6)
+                .padding(.horizontal, 16)
+
+                // Primary CTA
+                Button(action: { showDifficultyDialog = true }) {
+                    Text(L10n.t("Try This Subject", vi: "Thử Chủ Đề Này", lang: lang))
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 56)
+                        .background(AppTheme.primaryBlue)
+                        .cornerRadius(28)
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
+
+            if showDifficultyDialog {
+                DifficultySelectionDialog(
+                    initialMode: subject.defaultGameMode,
+                    initialLevel: initialDifficulty,
+                    onDismiss: { showDifficultyDialog = false },
+                    onStart: { level, mode in
+                        showDifficultyDialog = false
+                        onStartChallenge(subject, level, mode)
+                    }
+                )
+            }
         }
-        .background(
-            LinearGradient(
-                colors: [Color(red: 0.07, green: 0.07, blue: 0.09).opacity(0.0), Color(red: 0.07, green: 0.07, blue: 0.09)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
     }
 }

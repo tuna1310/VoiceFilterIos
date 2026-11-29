@@ -4,6 +4,8 @@
 <dict>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Voice Filter</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -15,16 +17,16 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>$(MARKETING_VERSION)</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <key>UILaunchStoryboardName</key>
     <string>LaunchScreen</string>
     <key>UIRequiredDeviceCapabilities</key>
     <array>
-        <string>armv7</string>
+        <string>arm64</string>
     </array>
     <key>UISupportedInterfaceOrientations</key>
     <array>
@@ -32,18 +34,20 @@
     </array>
     <key>UIRequiresFullScreen</key>
     <true/>
+    <key>UIUserInterfaceStyle</key>
+    <string>Light</string>
 
     <!-- Hardware & Privacy Permissions -->
     <key>NSCameraUsageDescription</key>
-    <string>Voice Filter cần quyền truy cập Camera trước để hiển thị khuôn mặt bạn cùng hiệu ứng bộ lọc thử thách phát âm và ghi hình video.</string>
+    <string>Voice Filter uses the front camera to display your face with 3D AR pronunciation filter challenges and record 9:16 videos.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Voice Filter cần Microphone để nhận diện giọng đọc tiếng Anh của bạn và ghi âm âm thanh cho video.</string>
+    <string>Voice Filter uses the microphone to recognize your spoken English pronunciation in real time and record audio for videos.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Voice Filter sử dụng công nghệ nhận diện giọng nói (ưu tiên on-device trên thiết bị). Nếu thiết bị chưa hỗ trợ on-device, dữ liệu âm thanh giọng nói sẽ được gửi tới máy chủ Apple qua mạng Internet để chấm điểm phát âm.</string>
+    <string>Voice Filter uses on-device speech recognition (with optional Apple cloud fallback) to detect spoken challenge words with minimal latency.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Voice Filter cần quyền lưu video sau khi quay vào Thư viện ảnh để bạn có thể xem lại hoặc đăng lên TikTok, Instagram Reels, YouTube Shorts.</string>
+    <string>Voice Filter needs permission to save your recorded challenge videos to your Photos library.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Voice Filter cần quyền truy cập Thư viện ảnh để quản lý và xem lại các video bạn đã ghi hình.</string>
+    <string>Voice Filter needs access to your Photos library to save and share recorded challenge videos.</string>
 
     <key>UIApplicationSceneManifest</key>
     <dict>
