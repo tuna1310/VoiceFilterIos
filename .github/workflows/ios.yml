@@ -31,6 +31,20 @@ jobs:
           xcodegen generate
           xcodebuild -list -project VoiceFilter_iOS.xcodeproj
 
+      - name: Build for iOS Simulator (Generic)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project VoiceFilter_iOS.xcodeproj \
+            -scheme VoiceFilter_iOS \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build_sim \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
       - name: Run Unit Tests on iOS Simulator
         run: |
           set -o pipefail
@@ -55,20 +69,6 @@ jobs:
             -scheme VoiceFilter_iOS \
             -sdk iphonesimulator \
             -destination "platform=iOS Simulator,id=$SIM_UDID" \
-            -configuration Debug \
-            -derivedDataPath build_sim \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
-
-      - name: Build for iOS Simulator (Generic)
-        run: |
-          set -o pipefail
-          xcodebuild build \
-            -project VoiceFilter_iOS.xcodeproj \
-            -scheme VoiceFilter_iOS \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             -derivedDataPath build_sim \
             CODE_SIGNING_ALLOWED=NO \
