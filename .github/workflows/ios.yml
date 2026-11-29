@@ -106,13 +106,16 @@ jobs:
           ls -lh VoiceFilter_iOS-unsigned.ipa
 
       - name: Optional Signed IPA Export (if Secrets configured)
-        if: ${{ secrets.APPLE_CERTIFICATE_BASE64 != '' && secrets.PROVISIONING_PROFILE_BASE64 != '' }}
         env:
           APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
           DEVELOPMENT_TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          if [ -z "$APPLE_CERTIFICATE_BASE64" ] || [ -z "$PROVISIONING_PROFILE_BASE64" ]; then
+            echo "No Apple signing secrets configured; skipping signed IPA export."
+            exit 0
+          fi
           set -o pipefail
           KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
           security create-keychain -p "ci-temp-pass" "$KEYCHAIN_PATH"
@@ -143,6 +146,7 @@ jobs:
             -archivePath build_archive/VoiceFilter_iOS_signed.xcarchive \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -exportPath build_signed_ipa
+          echo "SIGNED_IPA_READY=true" >> "$GITHUB_ENV"
 
       - name: Upload VoiceFilter Unsigned IPA
         uses: actions/upload-artifact@v4
@@ -153,10 +157,10 @@ jobs:
           retention-days: 30
 
       - name: Upload VoiceFilter Signed IPA (if generated)
-        if: ${{ secrets.APPLE_CERTIFICATE_BASE64 != '' && secrets.PROVISIONING_PROFILE_BASE64 != '' }}
+        if: ${{ env.SIGNED_IPA_READY == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: VoiceFilter_iOS-signed-IPA
           path: build_signed_ipa/*.ipa
-          if-no-files-found: warn
+          if-no-files-found: ignore
           retention-days: 30
