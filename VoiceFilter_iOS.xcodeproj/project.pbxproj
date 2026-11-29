@@ -515,7 +515,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge.tests;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/$(BUNDLE_EXECUTABLE_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/VoiceFilter_iOS";
 			};
 			name = Debug;
 		};
@@ -525,7 +525,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.voicefilter.speakchallenge.tests;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/$(BUNDLE_EXECUTABLE_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceFilter_iOS.app/VoiceFilter_iOS";
 			};
 			name = Release;
 		};
